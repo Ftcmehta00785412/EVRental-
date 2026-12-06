@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /bookings
+Disallow: /api/
+
+Sitemap: https://lilypad.co.in/sitemap.xml

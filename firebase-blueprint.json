@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Electric scooter, bike, or e-cycle available for rental in the Lilypad fleet",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "slug": { "type": "string" },
+        "name": { "type": "string" },
+        "brand": { "type": "string" },
+        "category": { "type": "string", "enum": ["Scooter", "Bike", "E-Cycle"] },
+        "description": { "type": "string" },
+        "imagePath": { "type": "string" },
+        "imagePaths": { "type": "array" },
+        "specs": { "type": "object" },
+        "dailyRateInr": { "type": "number" },
+        "weeklyRateInr": { "type": "number" },
+        "depositInr": { "type": "number" },
+        "location": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": [
+        "id",
+        "slug",
+        "name",
+        "brand",
+        "category",
+        "dailyRateInr",
+        "weeklyRateInr",
+        "depositInr",
+        "location"
+      ]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "User rental booking for an EV with verified pricing and deposit",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "vehicleId": { "type": "string" },
+        "vehicleName": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "totalDays": { "type": "number" },
+        "quantity": { "type": "number" },
+        "dailyRateApplied": { "type": "number" },
+        "weeklyRateApplied": { "type": "number" },
+        "subtotalInr": { "type": "number" },
+        "depositInr": { "type": "number" },
+        "taxInr": { "type": "number" },
+        "totalInr": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["razorpay", "cod", "upi"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid", "failed", "refunded"] },
+        "status": { "type": "string", "enum": ["Confirmed", "Active", "Completed", "Cancelled"] },
+        "pickupLocation": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": [
+        "id",
+        "orderNumber",
+        "userId",
+        "userEmail",
+        "vehicleId",
+        "vehicleName",
+        "startDate",
+        "endDate",
+        "totalDays",
+        "quantity",
+        "dailyRateApplied",
+        "weeklyRateApplied",
+        "subtotalInr",
+        "depositInr",
+        "taxInr",
+        "totalInr",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "pickupLocation",
+        "customerName",
+        "customerPhone"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer feedback and star rating for a fleet vehicle",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "vehicleId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "vehicleId", "userId", "userName", "rating", "comment", "date"]
+    }
+  },
+  "firestore": {
+    "/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/Vehicle" },
+      "description": "Public fleet vehicles catalog readable by all users; managed by admins."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "EV rental reservations; riders read their own bookings, admins read/manage all."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Public vehicle reviews; created by verified riders."
+    }
+  }
+}

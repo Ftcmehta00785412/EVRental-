@@ -1,0 +1,6 @@
+{
+  "name": "Lilypad EV Rentals",
+  "description": "Flexible electric scooter, bike, and e-cycle rentals across Indian cities with daily, weekly, and subscription plans.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

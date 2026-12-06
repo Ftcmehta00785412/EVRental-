@@ -1,0 +1,10 @@
+name = "lilypad-ev-worker"
+main = "worker.ts"
+compatibility_date = "2026-03-01"
+
+[vars]
+FIREBASE_PROJECT_ID = "lilypad-ev-rental"
+FIREBASE_DATABASE_ID = "(default)"
+STORE_ORIGIN = "https://lilypad.co.in"
+ALLOWED_ORIGINS = "https://lilypad.co.in,http://localhost:5173,http://localhost:3000"
+RESEND_FROM_EMAIL = "Lilypad Fleet <rentals@lilypad.co.in>"
