@@ -255,10 +255,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const filteredBookings = allBookings.filter((b) => {
     const matchesStatus = statusFilter === 'All' || b.status === statusFilter;
     const matchesSearch =
-      b.vehicleName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      b.userName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      b.userEmail.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      b.bookingNumber.toLowerCase().includes(searchQuery.toLowerCase());
+      (b.vehicleName || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (b.userName || b.customerName || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (b.userEmail || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (b.bookingNumber || b.orderNumber || '').toLowerCase().includes(searchQuery.toLowerCase());
     return matchesStatus && matchesSearch;
   });
 

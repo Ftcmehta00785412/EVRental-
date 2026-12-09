@@ -19,7 +19,8 @@ const host = '0.0.0.0';
 // Cloudflare Worker API adapter in Node.js
 let workerMod: { default?: { fetch?: (req: globalThis.Request, env: Record<string, string | undefined>) => Promise<globalThis.Response> } } | null = null;
 try {
-  workerMod = await import('./dist/worker.js');
+  // @ts-ignore - dist/worker.js is generated at build time
+  workerMod = (await import('./dist/worker.js')) as any;
 } catch (err) {
   console.warn('[Server] dist/worker.js not loaded:', err instanceof Error ? err.message : String(err));
 }
